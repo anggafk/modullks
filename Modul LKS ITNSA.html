@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id" data-style="console" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul LKS ITNSA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f6fc;--panel:#fff;--ink:#16233a;--mut:#5a6b85;--line:#d3dff0;--acc:#3f73bf;--acc2:#e3edfb;--code:#14213a;--codeink:#d6e6fc;--warn:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--panel:#162033;--ink:#e4ecf8;--mut:#93a5c2;--line:#27385a;--acc:#9cc0f2;--acc2:#1d2e4d;--code:#0a101c;--codeink:#cfe1fb;--warn:#f0b45a}}
+:root[data-theme="dark"]{--bg:#0f1624;--panel:#162033;--ink:#e4ecf8;--mut:#93a5c2;--line:#27385a;--acc:#9cc0f2;--acc2:#1d2e4d;--code:#0a101c;--codeink:#cfe1fb;--warn:#f0b45a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+.top b{font-size:16px}.top small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn:focus-visible,.card:focus-visible,.nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 22px;letter-spacing:-.02em}
+.lead{color:var(--mut);max-width:56ch;margin:0 0 26px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stat{background:var(--acc2);border-radius:8px;padding:8px 14px;font-size:14px}.stat b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(135deg,var(--acc2) 0%,var(--panel) 150%);border:1px solid color-mix(in srgb,var(--acc) 14%,transparent);border-radius:20px;padding:20px 22px;min-height:132px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:flex;align-items:flex-end;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(40,80,150,.06),0 10px 24px -14px rgba(40,80,150,.3);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(40,80,150,.08),0 20px 32px -14px rgba(40,80,150,.4)}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--acc2);color:var(--acc);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;position:relative;z-index:1}
+.card .bg{position:absolute;right:-14px;top:-14px;width:116px;height:116px;color:var(--acc);opacity:.22;pointer-events:none;transform:rotate(-12deg);transition:opacity .25s,transform .3s}
+.card .bg svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .bg{opacity:.34;transform:rotate(-5deg) scale(1.08)}
+.home{min-height:calc(100vh - 190px);display:flex;align-items:center;justify-content:center}
+.home .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:960px}
+.home .card{width:220px}
+@media(max-width:520px){.home .card{width:100%}}.card p{margin:0;color:var(--mut);font-size:14px}
+.tag{margin-top:auto;font-size:12px;color:var(--acc);font-weight:600}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{color:var(--acc);cursor:pointer;text-decoration:none}
+.mod{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.nav{position:sticky;top:76px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.nav button:hover{background:var(--acc2)}.nav button.on{background:var(--acc2);color:var(--acc);font-weight:700}
+.nav h4{margin:6px 10px 6px;font-size:13px;color:var(--mut);font-weight:600}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0 0 12px;color:var(--mut)}
+.note{border-left:3px solid var(--warn);padding:6px 12px;margin:0 0 12px;font-size:14px;background:var(--acc2);border-radius:0 8px 8px 0}
+.code{position:relative;background:color-mix(in srgb,var(--acc2) 60%,var(--panel));color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font:13px/1.65 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cp{position:absolute;top:8px;right:8px;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--acc);cursor:pointer}
+.code .ps{color:var(--acc);margin-right:10px;user-select:none;font-weight:700}.code .file{margin:8px 0 10px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content;min-width:260px;max-width:100%}.code .fn{padding:5px 12px;font-size:12px;color:var(--acc);background:var(--acc2);border-bottom:1px solid var(--line)}.code .file pre{margin:0;padding:10px 12px;font:inherit}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.chk input{accent-color:var(--acc);width:17px;height:17px}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:18px}.mh h1{font-size:28px;margin:0}.mh p{margin:2px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:760px){.mod{grid-template-columns:1fr}.nav{position:static;display:flex;overflow-x:auto;gap:4px}.nav h4{display:none}.nav button{white-space:nowrap;width:auto}}
+.band{display:none}
+:root[data-style="edtech"]{--bg:#f4f6fe;--panel:#fff;--ink:#0f1b4d;--mut:#667091;--line:#e0e5f6;--acc:#4a2ee0;--acc2:#eceffd;--blue:#0c3fc2}
+@media (prefers-color-scheme:dark){:root[data-style="edtech"]:not([data-theme="light"]){--bg:#0a1030;--panel:#111a46;--ink:#eaf0ff;--mut:#9aa6d6;--line:#233063;--acc:#9aa8ff;--acc2:#1a2760;--blue:#1e4fd8}}
+:root[data-style="edtech"][data-theme="dark"]{--bg:#0a1030;--panel:#111a46;--ink:#eaf0ff;--mut:#9aa6d6;--line:#233063;--acc:#9aa8ff;--acc2:#1a2760;--blue:#1e4fd8}
+:root[data-style="edtech"] body{font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-style="edtech"] .top{background:radial-gradient(60% 150% at 80% -40%,rgba(255,224,90,.65),transparent 60%),radial-gradient(60% 170% at 18% -30%,rgba(128,96,255,.5),transparent 65%),var(--panel);border-bottom:0;padding:16px 24px}
+:root[data-style="edtech"] .logo{background:var(--acc);color:var(--bg);border-radius:10px}
+:root[data-style="edtech"] .btn{border-radius:999px;padding:8px 18px;font-weight:600;background:transparent}
+:root[data-style="edtech"] #gaya{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+:root[data-style="edtech"] .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(15,27,77,.04),0 12px 28px -18px rgba(15,27,77,.3)}
+:root[data-style="edtech"] .card h3{color:var(--ink);transition:color .2s}
+:root[data-style="edtech"] .card .bg{color:var(--blue);opacity:.14}
+:root[data-style="edtech"] .card:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 18px 32px -16px rgba(12,63,194,.65)}
+:root[data-style="edtech"] .card:hover h3{color:#fff}
+:root[data-style="edtech"] .card:hover .bg{color:#fff;opacity:.3}
+:root[data-style="edtech"] .nav button.on{background:var(--acc);color:var(--bg)}
+:root[data-style="edtech"] .step,:root[data-style="edtech"] .nav{border-radius:18px}
+:root[data-style="edtech"] .crumb a{font-weight:600}
+:root[data-style="edtech"] .home{min-height:calc(100vh - 300px)}
+:root[data-style="edtech"] .band{display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:20px;width:min(1060px,calc(100% - 40px));margin:0 auto 28px;font-weight:600;font-size:18px;line-height:1.3}
+:root[data-style="edtech"] .band svg{width:44px;height:44px;flex:none}
+:root[data-style="edtech"]{--b1:rgba(128,96,255,.45);--b2:rgba(255,224,90,.6)}
+@media (prefers-color-scheme:dark){:root[data-style="edtech"]:not([data-theme="light"]){--b1:rgba(128,96,255,.3);--b2:rgba(255,200,60,.14)}}
+:root[data-style="edtech"][data-theme="dark"]{--b1:rgba(128,96,255,.3);--b2:rgba(255,200,60,.14)}
+:root[data-style="edtech"] body{background:radial-gradient(560px 280px at 22% 0,var(--b1),transparent 70%) no-repeat,radial-gradient(560px 280px at 78% 0,var(--b2),transparent 70%) no-repeat,var(--bg)}
+:root[data-style="edtech"] .top{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:end;padding:56px 0 34px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:700;margin:0;letter-spacing:-.02em}
+.hero p{margin:0 0 20px;color:var(--mut);max-width:46ch}
+.pri{background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.pri:hover{transform:translateY(-2px)}.pri:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.feat{display:grid;grid-template-columns:1.5fr 1fr;border-radius:18px;overflow:hidden;background:var(--blue);color:#fff}
+.term{background:#0a1640;padding:28px;font:13px/1.9 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;color:#b9ccff;white-space:pre;overflow-x:auto}
+.term .ps{color:#ffe25a;margin-right:10px}.term .fl{color:#fff;padding-left:22px;opacity:.9}
+.stat2{padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.stat2 div+div{border-top:1px solid rgba(255,255,255,.28);padding-top:22px}
+.stat2 span{display:block;font-size:14px;opacity:.85}.stat2 strong{font-size:56px;line-height:1.1;font-weight:700}
+.pick{text-align:center;padding:64px 0 36px}.pick h2,.acc h2{font-size:30px;line-height:1.2;margin:0 0 8px}
+.pick .sub{color:var(--mut);margin:0 auto 28px;max-width:48ch}
+.pick .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.pick .card{width:220px}
+.bar{display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;border-radius:18px;padding:22px 26px;font-weight:600;font-size:18px;line-height:1.35}
+.bar svg{width:44px;height:44px;flex:none}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:64px 0 24px}
+.flow .term{border-radius:18px}
+.acc details{border-bottom:1px solid var(--line);padding:14px 0}.acc summary{list-style:none;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}
+.acc details[open] summary::after{content:"\2212"}.acc details p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.acc .pri{margin-top:22px}
+@media(max-width:760px){.hero,.feat,.flow{grid-template-columns:1fr}.hero{padding-top:36px}.stat2 strong{font-size:44px}}
+.mhero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:end;padding:30px 0 34px}
+.mhero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:700;margin:0;letter-spacing:-.02em}
+.mhero p{margin:0 0 18px;color:var(--mut);font-size:18px}
+.pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .3s}
+#ptxt{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.tl{list-style:none;margin:0 0 20px;padding:0}
+.ti{display:grid;grid-template-columns:56px 1fr;gap:22px;position:relative;padding-bottom:36px}
+.ti::before{content:"";position:absolute;left:27px;top:62px;bottom:8px;width:2px;background:var(--line)}.ti:last-child::before{display:none}
+.num{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:22px;display:grid;place-items:center}
+.ti.done .num{background:#12a150;font-size:0}.ti.done .num::after{content:"\2713";font-size:26px}
+.tb h3{margin:8px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.01em}.tb>p{margin:0 0 14px;color:var(--mut)}
+.tb .code{background:#0a1640;color:#d6e4ff;border-color:#0a1640;border-radius:16px}
+.tb .code .ps{color:#ffe25a}.tb .code .file{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.tb .cp{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.cta{justify-content:space-between;flex-wrap:wrap;margin-top:6px}.pri.wht{background:#fff;color:var(--blue)}
+@media(max-width:760px){.mhero{grid-template-columns:1fr;padding-top:18px}.ti{grid-template-columns:44px 1fr;gap:14px}.num{width:44px;height:44px;font-size:18px}.ti::before{left:21px;top:50px}.tb h3{font-size:22px}}
+.dv{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;padding-top:10px}
+.rail{position:sticky;top:84px;background:var(--blue);color:#fff;border-radius:24px;padding:28px 22px}
+.rail h2{margin:0 0 8px;font-size:28px;line-height:1.15}.rail p{margin:0 0 22px;opacity:.8;font-size:15px}
+.rail nav button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;cursor:pointer;margin-bottom:4px}
+.rail nav button:hover{background:rgba(255,255,255,.14)}.rail nav button.on{background:#fff;color:var(--blue)}
+.rail .back{margin-top:20px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}
+.rail .back:hover{background:rgba(255,255,255,.14)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px;min-height:420px}
+.pane h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}.pane .lede{margin:0 0 20px;color:var(--mut);font-size:18px}
+.legend{display:flex;gap:10px;margin-bottom:12px;font-size:13px}.legend span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--mut)}.legend b{color:var(--acc)}.legend .lf{background:var(--acc2)}
+.pane .code{background:#0a1640;color:#d6e4ff;border-color:#0a1640;border-radius:16px;padding:20px 22px;font-size:14px}
+.pane .code .ps{color:#ffe25a}.pane .code .file{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.pane .cp{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+@media(max-width:760px){.dv{grid-template-columns:1fr}.rail{position:static}.rail nav{display:flex;flex-wrap:wrap;gap:6px}.rail nav button{width:auto;margin:0}.pane{padding:22px}}
+:root[data-style="console"]{--bg:#0a0d14;--panel:#0f141d;--ink:#d9e2f2;--mut:#7d8aa3;--line:#1d2635;--acc:#7aa2ff;--acc2:#13203a;--amb:#cbd5e1}
+:root[data-style="console"][data-theme="light"]{--bg:#fcfdfe;--panel:#fff;--ink:#161d2e;--mut:#5d6678;--line:#e6e9f0;--acc:#14327f;--acc2:#eef2fa;--amb:#334155}
+:root[data-style="console"] body{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--bg)}
+:root[data-style="console"] .top{background:var(--panel);border-bottom:1px solid var(--line)}
+:root[data-style="console"] .logo{border-radius:0;background:var(--acc);color:var(--bg)}
+:root[data-style="console"] .btn{border-radius:0;font-family:inherit;font-size:13px;padding:6px 12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+:root[data-style="console"] .btn:hover,:root[data-style="console"] #gaya{border-color:var(--acc);color:var(--acc)}
+.c-hero{padding:52px 0 26px}.c-prompt{color:var(--mut);margin-bottom:18px}.c-prompt span{color:var(--acc)}
+.c-hero h1{font-size:clamp(28px,5.2vw,56px);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;max-width:16ch}
+.c-hero h1::after{content:"_";color:var(--acc);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.c-hero p{color:var(--mut);margin:0;max-width:52ch}
+.c-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:18px 0 50px}
+.c-win{text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s}
+.c-win:hover{border-color:var(--acc);transform:translateY(-3px)}.c-win:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.c-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:12px}
+.c-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.c-bar span{margin-left:8px}
+.c-body{padding:18px 16px 16px;min-height:150px;display:flex;flex-direction:column;gap:8px;position:relative}
+.c-body h3,.c-body p,.c-run{position:relative;z-index:1}.c-body h3{margin:0;font-size:19px;color:var(--acc)}.c-body p{margin:0;color:var(--mut);font-size:13px}
+.c-run{margin-top:auto}.c-win:hover .c-run{color:var(--acc)}
+.c-body .bg{position:absolute;right:12px;bottom:10px;width:70px;height:70px;color:var(--acc);opacity:.14}
+.c-body .bg svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ide{display:grid;grid-template-columns:240px 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);min-height:540px;margin-top:8px}
+.tree{background:var(--bg);border-right:1px solid var(--line);padding:14px 0}.tt{padding:0 16px 10px;color:var(--mut);font-size:11px;letter-spacing:.12em}.tf{padding:6px 16px;color:var(--amb)}
+.tree button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;color:var(--ink);font:inherit;padding:8px 16px 8px 30px;cursor:pointer}
+.tree button:hover{background:var(--acc2)}.tree button.on{background:var(--acc2);border-left-color:var(--acc);color:var(--acc)}.tree .tb2{margin-top:18px;padding-left:16px;color:var(--mut)}
+.ed{display:flex;flex-direction:column;min-width:0}.tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs span{display:inline-block;padding:10px 18px;background:var(--panel);border-right:1px solid var(--line);border-top:2px solid var(--acc);font-size:13px}
+.edin{padding:28px 30px;flex:1}.edin h1{margin:0 0 6px;font-size:clamp(24px,3.5vw,38px);letter-spacing:-.02em;color:var(--acc)}.cm{color:var(--mut);margin-bottom:20px}
+.edin .code{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:18px 20px}.edin .ps{color:var(--acc)}
+.edin .file{background:transparent;border:0;border-left:2px solid var(--amb);border-radius:0;margin:6px 0 10px 18px}.edin .file pre{color:var(--amb)}
+.edin .cp{background:transparent;border:1px solid var(--line);color:var(--acc);border-radius:4px}
+.st{display:flex;gap:18px;padding:6px 14px;background:var(--acc);color:var(--bg);font-size:12px}
+@media(max-width:760px){.ide{grid-template-columns:1fr}.tree{border-right:0;border-bottom:1px solid var(--line)}.edin{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){.c-hero h1::after{animation:none}}
+.ide.one{display:block;min-height:0}
+.tabs{display:flex;justify-content:space-between;align-items:center}
+.tabs .tb2{background:none;border:0;color:var(--mut);font:inherit;padding:10px 16px;cursor:pointer}.tabs .tb2:hover{color:var(--acc)}
+:root[data-style="console"] .top{display:none}
+.sec{padding:8px 0 34px;scroll-margin-top:80px}.sec+.sec{border-top:1px dashed var(--line);padding-top:30px}.sec:last-child{padding-bottom:10px}
+.fnm{color:var(--mut);font-size:12px;margin-bottom:6px}
+:root{--t-cmd:#14327f;--t-sub:#7c3aed;--t-flag:#0e7490;--t-path:#15803d;--t-str:#b4235a;--t-op:#5d6678}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t-cmd:#8fb3ff;--t-sub:#c9a3ff;--t-flag:#5fd7e8;--t-path:#86e29b;--t-str:#ff9db8;--t-op:#8d99b3}}
+:root[data-theme="dark"],:root[data-style="console"],.tb .code,.pane .code{--t-cmd:#8fb3ff;--t-sub:#c9a3ff;--t-flag:#5fd7e8;--t-path:#86e29b;--t-str:#ff9db8;--t-op:#8d99b3}
+:root[data-style="console"][data-theme="light"]{--t-cmd:#14327f;--t-sub:#7c3aed;--t-flag:#0e7490;--t-path:#15803d;--t-str:#b4235a;--t-op:#5d6678}
+.t-cmd{color:var(--t-cmd);font-weight:700}.t-sub{color:var(--t-sub)}.t-flag{color:var(--t-flag)}.t-path{color:var(--t-path)}.t-str{color:var(--t-str)}.t-op{color:var(--t-op)}
+.mh2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acc);margin:44px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--acc)}.edin>.mh2:first-child{margin-top:0}
+.grp{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);margin:34px 0 0}.c-list{padding:14px 0 6px}
+.c-list{padding:18px 0 50px}
+.out{color:var(--mut);padding-left:18px}
+.code{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+.code .ln{padding-left:5ch;text-indent:-5ch}
+.code .out{padding-left:7ch;text-indent:-5ch}
+.code>div:first-of-type{margin-right:64px}
+.code .file{padding:10px 12px}
+.code .fl{padding-left:6ch;text-indent:-6ch;min-height:1.65em}
+.edin .fl{color:var(--amb)}
+.doc{font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-top:6px}
+.dtitle{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#686868;color:#fff;font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.25;padding:2px 14px;margin:0 0 26px;border-radius:3px}
+.dtitle button{flex:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;font:600 14px "Open Sans",system-ui,sans-serif;padding:5px 12px;cursor:pointer}.dtitle button:hover{background:rgba(255,255,255,.16)}
+.dbox{border:2px solid #686868;border-radius:6px;overflow:hidden;margin:0 0 26px;background:#fff}
+.dbox>h2{margin:0;background:#686868;color:#fff;text-align:center;font-size:26px;font-weight:700;line-height:1.35;padding:0 12px}
+.ditem{padding:12px 10px 14px}.ditem+.ditem{border-top:1px dotted #c8c8c8}
+.ditem h3{margin:0 0 10px;font-size:20px;font-weight:400;line-height:1.3}
+.dp{margin:-4px 0 10px;color:var(--mut);font-size:14px}
+.doc .code{background:#f8f8f8;color:var(--ink);border:1px solid #ddd;border-radius:4px;padding:8px 12px;font-size:13px;line-height:1.55}
+.doc .ps{color:var(--acc)}
+.doc .file{background:transparent;border:0;border-left:2px solid var(--amb);border-radius:0;margin:4px 0 6px 16px;padding:4px 10px}
+.doc .fl{color:var(--amb)}
+.doc .cp{background:#fff;border:1px solid #ccc;color:var(--acc);border-radius:4px}
+.doc .file{border-left-color:var(--acc)}
+.dlink{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:14px 12px}
+.dlink:hover{background:#f5f7fb}.dlink:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.dtx{display:block}.dt{display:block;font-size:20px;line-height:1.3}.dd{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.dgo{flex:none;border:1px solid #c8c8c8;border-radius:4px;padding:4px 14px;font-size:14px;font-weight:600;color:var(--acc);background:#fff}
+.dlink:hover .dgo{background:var(--acc);color:#fff;border-color:var(--acc)}
+.doc mark.v{background:none;color:#1d4ed8;font-weight:inherit;padding:0}
+.t-var{color:var(--t-var,#c2410c)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LKS</div>
+  <div><b>Modul LKS ITNSA</b><small>Panduan konfigurasi jaringan dan server</small></div>
+  <div class="sp"></div>
+  <button class="btn" id="theme" type="button">Tema</button>
+  <button class="btn" id="gaya" type="button">Gaya</button>
+</header>
+<main id="app"></main>
+<footer class="band"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".75"><path d="M4 56L24 38M2 40l22-8M12 26l15-6M26 14l8 15M40 6l-4 23"/></g></svg><span>Panduan konfigurasi jaringan dan server LKS ITNSA</span></footer>
+
+<script>
+var I={
+dns:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.5-3 14.500 0 18"/></svg>',
+dhcp:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.500"/><rect x="3" y="14" width="18" height="6" rx="1.500"/><path d="M7 7h.01M7 17h.01"/></svg>',
+web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.500h.01"/></svg>',
+mt:'<svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="6" rx="1.500"/><path d="M7 16h.01M11 16h.01M8 13V9M16 13V9M5 6a8 8 0 0 1 6 0M13 6a8 8 0 0 1 6 0"/></svg>',
+fw:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+vpn:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ldap:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 9v3M12 12H5v3M12 12h7v3"/></svg>',
+mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'};
+
+var M=[
+{id:'dns',t:'DNS Server',d:'BIND9: zona forward dan reverse',tag:'Linux · Debian',s:[
+ {t:'Install BIND9',p:'Pasang paket dan cek layanan berjalan.',c:'apt update\napt install bind9 bind9-utils -y\nsystemctl status bind9'},
+ {t:'Buat zona forward',p:'Tambahkan zona di named.conf.local lalu salin template db.local.',n:'Ganti domain dan IP sesuai soal LKS.',c:'zone "lks.id" {\n  type master;\n  file "/etc/bind/db.lks";\n};\n\ncp /etc/bind/db.local /etc/bind/db.lks'},
+ {t:'Uji resolusi',p:'Cek sintaks, restart, lalu query.',c:'named-checkconf\nnamed-checkzone lks.id /etc/bind/db.lks\nsystemctl restart bind9\ndig @127.0.0.1 www.lks.id'}]},
+{id:'dhcp',t:'DHCP Server',d:'isc-dhcp-server dan reservasi IP',tag:'Linux · Debian',s:[
+ {t:'Install dan pilih interface',p:'Tentukan interface yang melayani DHCP.',c:'apt install isc-dhcp-server -y\nnano /etc/default/isc-dhcp-server\nINTERFACESv4="ens19"'},
+ {t:'Atur subnet',p:'Isi pool, gateway, dan DNS di dhcpd.conf.',c:'subnet 192.168.10.0 netmask 255.255.255.0 {\n  range 192.168.10.100 192.168.10.200;\n  option routers 192.168.10.1;\n  option domain-name-servers 192.168.10.2;\n}'}]},
+{id:'web',t:'Web Server',d:'Nginx, virtual host, dan HTTPS',tag:'Linux · Debian',s:[
+ {t:'Install Nginx',p:'Pasang dan aktifkan saat boot.',c:'apt install nginx -y\nsystemctl enable --now nginx'},
+ {t:'Buat virtual host',p:'Satu file per situs di sites-available.',c:'server {\n  listen 80;\n  server_name www.lks.id;\n  root /var/www/lks;\n  index index.html;\n}\n\nln -s /etc/nginx/sites-available/lks /etc/nginx/sites-enabled/\nnginx -t && systemctl reload nginx'}]},
+{id:'mt',t:'Routing MikroTik',d:'IP address, gateway, dan static route',tag:'MikroTik',s:[
+ {t:'Alamat IP dan gateway',p:'Beri IP di setiap interface dan default route.',c:'/ip address add address=192.168.10.1/24 interface=ether2\n/ip route add dst-address=0.0.0.0/0 gateway=10.10.10.1'},
+ {t:'Static route antar jaringan',p:'Arahkan ke jaringan lain lewat router tetangga.',c:'/ip route add dst-address=172.16.0.0/24 gateway=10.10.10.2\n/ip route print'}]},
+{id:'fw',t:'Firewall dan NAT',d:'Masquerade, filter rule, dan port forward',tag:'MikroTik',s:[
+ {t:'Masquerade',p:'Beri akses internet untuk jaringan lokal.',c:'/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade'},
+ {t:'Filter dasar',p:'Izinkan koneksi established, blokir sisanya dari WAN.',n:'Urutan rule menentukan hasil. Taruh accept di atas drop.',c:'/ip firewall filter add chain=input connection-state=established,related action=accept\n/ip firewall filter add chain=input in-interface=ether1 action=drop'}]},
+{id:'vpn',t:'VPN',d:'OpenVPN dengan login user',tag:'Linux · Firewall',s:[
+ {t:'Install OpenVPN',p:'Pasang paket dan salin contoh konfigurasi server.',c:'apt install openvpn easy-rsa -y\ncp /usr/share/doc/openvpn/examples/sample-config-files/server.conf /etc/openvpn/server/'},
+ {t:'Jalankan layanan',p:'Aktifkan server dan cek interface tun.',c:'systemctl enable --now openvpn-server@server\nip a show tun0'}]},
+{id:'ldap',t:'LDAP',d:'OpenLDAP dan autentikasi user',tag:'Linux · Debian',s:[
+ {t:'Install OpenLDAP',p:'Pasang slapd lalu atur ulang domain.',c:'apt install slapd ldap-utils -y\ndpkg-reconfigure slapd'},
+ {t:'Cek isi direktori',p:'Pastikan entri dasar sudah terbaca.',c:'ldapsearch -x -b "dc=wonogiri,dc=id"'}]},
+{id:'mail',t:'Mail Server',d:'Postfix dan Dovecot',tag:'Linux · Debian',s:[
+ {t:'Install Postfix dan Dovecot',p:'Pilih tipe Internet Site saat diminta.',c:'apt install postfix dovecot-imapd dovecot-pop3d -y'},
+ {t:'Uji kirim email',p:'Kirim surat percobaan dari terminal.',c:'echo "tes" | mail -s "Uji LKS" user@lks.id\ntail -f /var/log/mail.log'}]}
+];
+
+I['bagian-1']='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>';
+M=[{id:'bagian-1',t:'Konfigurasi Dasar',d:'SSH, IP forward, NAT, hosts, hostname',tag:'Dasar',s:[
+ {t:'SSH',p:'Pasang OpenSSH dan izinkan login root.',c:'# apt install openssh-server\n# nano /etc/ssh/sshd_config\nPermitRootLogin yes\n# service ssh restart'},
+ {t:'IP Forward',p:'Aktifkan penerusan paket antar jaringan.',c:'# echo "net.ipv4.ip_forward=1" >> /etc/sysctl.d/99-ip.forward.conf\n# sysctl --system'},
+ {t:'NAT (FW)',p:'Jalankan di FW. ens18 adalah interface keluar.',c:'# nano /etc/nftables.conf\nflush ruleset\ntable ip nat {\n  chain postrouting {\n    type nat hook postrouting priority srcnat; policy accept;\n    oifname "ens18" masquerade\n  }\n}\n\n# nft -c -f /etc/nftables.conf\n# systemctl enable --now nftables\n# systemctl restart nftables\n# nft list ruleset'},
+ {t:'Hosts',p:'Isi di semua perangkat.',c:'# nano /etc/hosts\n192.168.12.9 fw.wonogiri.id fw\n192.168.12.10 srv1.wonogiri.id srv1\n192.168.12.11 srv2.wonogiri.id srv2\n192.168.12.12 srv3.wonogiri.id srv3\n192.168.26.13 srv4.wonogiri.id srv4'},
+ {t:'Hostname',p:'Isi file satu nama sesuai perangkat: fw, srv1, srv2, srv3, atau srv4.',c:'# nano /etc/hostname\nfw'}
+]}];
+I['dns-server']=I.dns;
+M.push({id:'dns-server',t:'DNS Server',d:'BIND9: zona forward dan reverse',tag:'Linux',s:[
+ {t:'Install BIND9',p:'Pasang BIND9 dan paket pendukungnya.',c:'# apt update\n# apt install -y bind9 bind9utils dnsutils'},
+ {t:'Deklarasi Zona',p:'Daftarkan zona forward dan dua zona reverse.',c:'# nano /etc/bind/named.conf.local\nzone "wonogiri.id" {\n    type master;\n    file "/etc/bind/db.wonogiri";\n};\nzone "26.168.192.in-addr.arpa" {\n    type master;\n    file "/etc/bind/db.26";\n};\nzone "12.168.192.in-addr.arpa" {\n    type master;\n    file "/etc/bind/db.12";\n};'},
+ {t:'Opsi dan ACL',p:'Atur ACL jaringan, rekursi, dan forwarder.',c:'# nano /etc/bind/named.conf.options\nacl lan {\n    127.0.0.0/8;\n    192.168.12.8/29;     //DMZ\n    192.168.26.8/29;     //INT\n    10.0.10.0/24;        //VPN\n    200.200.200.0/24;    //NETWORK INTERNET\n};\n\noptions {\n    directory "/var/cache/bind";\n    recursion yes;\n    allow-recursion { lan; };\n    allow-query { any; };\n    forwarders { 1.1.1.1; };\n    forward only;\n    dnssec-validation no;\n    listen-on-v6 { any; };\n};'},
+ {t:'Zona Forward',p:'Record nama ke IP untuk domain wonogiri.id.',c:'# nano /etc/bind/db.wonogiri\n$TTL    86400\n@     IN  SOA  srv4.wonogiri.id. root.wonogiri.id. (2 3600 1800 604800 86400)\n\n@     IN  NS   srv4.wonogiri.id.\n\nwww   IN  A    192.168.12.10\nfw    IN  A    200.200.200.150\nsrv4  IN  A    192.168.26.13\nsrv1  IN  A    192.168.12.10\nsrv2  IN  A    192.168.12.11\nsrv3  IN  A    192.168.12.12\nmail  IN  A    192.168.26.13\n\nldap  IN  CNAME  srv4.wonogiri.id.\n\n@     IN  MX   10  mail.wonogiri.id.'},
+ {t:'Zona Reverse 192.168.26',p:'Record IP ke nama untuk jaringan INT.',c:'# nano /etc/bind/db.26\n$TTL    86400\n@     IN  SOA  srv4.wonogiri.id. root.wonogiri.id. (2 3600 1800 604800 86400)\n\n@     IN  NS   srv4.wonogiri.id.\n\n12    IN  PTR  fw.wonogiri.id.\n13    IN  PTR  srv4.wonogiri.id.\n13    IN  PTR  mail.wonogiri.id.'},
+ {t:'Zona Reverse 192.168.12',p:'Record IP ke nama untuk jaringan DMZ.',c:'# nano /etc/bind/db.12\n$TTL    86400\n@     IN  SOA  srv4.wonogiri.id. root.wonogiri.id. (2 3600 1800 604800 86400)\n\n@     IN  NS   srv4.wonogiri.id.\n\n9     IN  PTR  fw.wonogiri.id.\n10    IN  PTR  srv1.wonogiri.id.\n11    IN  PTR  srv2.wonogiri.id.\n12    IN  PTR  srv3.wonogiri.id.'},
+ {t:'Cek Konfigurasi',p:'Periksa sintaks, lalu jalankan layanan.',c:'# named-checkconf -z\n\n# systemctl restart named\n# systemctl enable named\n# systemctl status named --no-pager'},
+ {t:'Resolver Semua VM',p:'Isi di semua VM agar memakai DNS ini.',c:'# nano /etc/resolv.conf\nnameserver 192.168.26.13\nsearch wonogiri.id'},
+ {t:'Uji DNS',p:'Cek resolusi nama.',c:'# nslookup www.wonogiri.id'}
+]});
+M.push({id:'ldap',t:'LDAP',d:'OpenLDAP: struktur, user, grup, dan service',tag:'Linux',s:[
+ {t:'Install OpenLDAP',p:'Pasang slapd dan ldap-utils. Isi password administrator: Skills39.',c:'# apt update\n# apt install -y slapd ldap-utils'},
+ {t:'Konfigurasi Ulang slapd',p:'Jawab pertanyaan dpkg-reconfigure seperti berikut.',c:'# dpkg-reconfigure slapd\nOmit OpenLDAP server configuration?  No\nDNS domain name  wonogiri.id\nAdministrator password  Skills39\nConfirm password  Skills39\nDo you want the database to be removed when slapd is purged?  No\nMove old database?  Yes'},
+ {t:'Cek Direktori',p:'Pastikan direktori dasar sudah terbentuk.',c:'# ldapsearch -x -H ldapi:/// -b "dc=wonogiri,dc=id"'},
+ {t:'Struktur Direktori',p:'Buat OU users, groups, services, dan grup mail.',c:'# nano /root/01-structure.ldif\ndn: ou=users,dc=wonogiri,dc=id\nobjectClass: organizationalUnit\nou: users\n\ndn: ou=groups,dc=wonogiri,dc=id\nobjectClass: organizationalUnit\nou: groups\n\ndn: ou=services,dc=wonogiri,dc=id\nobjectClass: organizationalUnit\nou: services\n\ndn: cn=mail,ou=groups,dc=wonogiri,dc=id\nobjectClass: posixGroup\ncn: mail\ngidNumber: 5000\n\n# ldapadd -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/01-structure.ldif\n> adding new entry "ou=users,dc=wonogiri,dc=id"\n> adding new entry "ou=groups,dc=wonogiri,dc=id"\n> adding new entry "ou=services,dc=wonogiri,dc=id"\n> adding new entry "cn=mail,ou=groups,dc=wonogiri,dc=id"'},
+ {t:'Data User',p:'Tambahkan user boaz dan budi.',c:'# nano /root/02-users.ldif\ndn: uid=boaz,ou=users,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: posixAccount\nuid: boaz\ncn: Boaz Salossa\nsn: Salossa\nmail: boaz.salossa@wonogiri.id\nuidNumber: 10001\ngidNumber: 5000\nhomeDirectory: /home/boaz\nuserPassword: Skills39!\n\ndn: uid=budi,ou=users,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: posixAccount\nuid: budi\ncn: Budi Sudarsono\nsn: Sudarsono\nmail: budi.sudarsono@wonogiri.id\nuidNumber: 10002\ngidNumber: 5000\nhomeDirectory: /home/budi\nuserPassword: Skills39!\n\n# ldapadd -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/02-users.ldif\n> adding new entry "uid=boaz,ou=users,dc=wonogiri,dc=id"\n> adding new entry "uid=budi,ou=users,dc=wonogiri,dc=id"'},
+ {t:'Anggota Grup Mail',p:'Masukkan boaz dan budi ke grup mail.',c:'# nano /root/03-group-members.ldif\ndn: cn=mail,ou=groups,dc=wonogiri,dc=id\nchangetype: modify\nadd: memberUid\nmemberUid: boaz\nmemberUid: budi\n\n# ldapmodify -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/03-group-members.ldif\n> modifying entry "cn=mail,ou=groups,dc=wonogiri,dc=id"'},
+ {t:'Akun Service Mail',p:'Buat akun svc-mail untuk mail server.',c:'# nano /root/04-svc-mail.ldif\ndn: uid=svc-mail,ou=services,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: simpleSecurityObject\nuid: svc-mail\ncn: Mail Server\nsn: Service\nuserPassword: Skills39!\n\n# ldapadd -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/04-svc-mail.ldif\n> adding new entry "uid=svc-mail,ou=services,dc=wonogiri,dc=id"'},
+ {t:'Pengujian',p:'Cek seluruh entri, anggota grup, dan email user.',c:'# ldapsearch -x -H ldapi:/// -b "dc=wonogiri,dc=id" -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' "(objectClass=*)" dn\n\n# ldapsearch -x -H ldapi:/// -b "cn=mail,ou=groups,dc=wonogiri,dc=id" -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' memberUid\n\n# ldapsearch -x -H ldapi:/// -b "uid=boaz,ou=users,dc=wonogiri,dc=id" -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' mail\n\n# ldapsearch -x -H ldapi:/// -b "uid=budi,ou=users,dc=wonogiri,dc=id" -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' mail'}
+]});
+I['certificate-authority']=I.fw;
+M.push({id:'certificate-authority',t:'Certificate Authority (CA)',d:'Root CA, sertifikat web dan mail, distribusi ke VM',tag:'Linux',s:[
+ {g:'Certificate Authority (CA)',t:'Membuat Folder',p:'Buat folder kerja CA dengan izin terbatas.',c:'# mkdir -p /root/ca\n# chmod 700 /root/ca\n# cd /root/ca'},
+ {t:'Kunci Privat CA',p:'Buat kunci privat untuk CA.',c:'# openssl genrsa -out ca.key'},
+ {t:'Sertifikat CA',p:'Terbitkan sertifikat root CA.',c:'# openssl req -x509 -key ca.key -out ca.pem\nCommon Name: Wonogiri Root CA'},
+ {g:'Sertifikat Web',t:'Kunci Privat',p:'Buat kunci privat untuk sertifikat web.',c:'# openssl genrsa -out web.key'},
+ {t:'CSR',p:'Buat permintaan sertifikat (CSR) web.',c:'# openssl req -new -key web.key -out web.csr\nCommon Name: www.wonogiri.id'},
+ {t:'Periksa CSR',p:'Pastikan CSR valid.',c:'# openssl req -in web.csr -noout -subject -verify\n> Certificate request self-signature verify OK\n> subject=C=ID, CN=www.wonogiri.id'},
+ {t:'Ekstensi web.cnf',p:'Tentukan ekstensi sertifikat web.',c:'# nano web.cnf\nbasicConstraints = CA:FALSE\nsubjectAltName = DNS:www.wonogiri.id,DNS:www.int.wonogiri.id\nextendedKeyUsage = serverAuth'},
+ {t:'Tanda Tangan CA',p:'CA menandatangani CSR web.',p:'CA menandatangani CSR web.',c:'# openssl x509 -req -in web.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out web.pem -extfile web.cnf\n> Certificate request self-signature ok\n> subject=C=ID, CN=www.wonogiri.id'},
+ {t:'Cek Hasil',p:'Verifikasi sertifikat web terhadap CA.',p:'Verifikasi sertifikat web terhadap CA.',c:'# openssl verify -CAfile ca.pem web.pem\n# openssl x509 -in web.pem -noout -subject -issuer -dates -ext subjectAltName'},
+ {g:'Sertifikat Mail',t:'Kunci Privat',p:'Buat kunci privat untuk sertifikat mail.',c:'# openssl genrsa -out mail.key'},
+ {t:'CSR',p:'Buat permintaan sertifikat (CSR) mail.',p:'Buat permintaan sertifikat (CSR) mail.',c:'# openssl req -new -key mail.key -out mail.csr\nCommon Name: mail.wonogiri.id'},
+ {t:'Ekstensi mail.cnf',p:'Tentukan ekstensi sertifikat mail.',c:'# nano mail.cnf\nbasicConstraints = CA:FALSE\nsubjectAltName = DNS:mail.wonogiri.id\nextendedKeyUsage = serverAuth'},
+ {t:'Tanda Tangan CA',p:'CA menandatangani CSR mail.',p:'CA menandatangani CSR mail.',c:'# openssl x509 -req -in mail.csr -CA ca.pem -CAkey ca.key -CAcreateserial -out mail.pem -extfile mail.cnf'},
+ {t:'Cek Hasil',p:'Verifikasi sertifikat mail terhadap CA.',p:'Verifikasi sertifikat mail terhadap CA.',c:'# openssl verify -CAfile ca.pem mail.pem\n# openssl x509 -in mail.pem -noout -subject -issuer -dates -ext subjectAltName'},
+ {g:'Mengirim Sertifikat',t:'Laptop',p:'Aktifkan SSH server di laptop (PowerShell).',c:'PS> Add-WindowsCapability -Online -Name OpenSSH.Server\nPS> Start-Service sshd'},
+ {t:'SRV4',p:'Pasang sertifikat CA di SRV4.',c:'# cp ca.pem /usr/local/share/ca-certificates/wonogiri-root-ca.crt\n# update-ca-certificates'},
+ {t:'SCP ke VM',p:'Kirim ca.pem ke setiap VM.',c:'# scp ca.pem root@192.168.12.9:/root/ca.pem\n# scp ca.pem root@192.168.12.10:/root/ca.pem\n# scp ca.pem root@192.168.12.11:/root/ca.pem\n# scp ca.pem root@192.168.12.12:/root/ca.pem'},
+ {t:'Masing-masing VM',p:'Jalankan di masing-masing VM.',c:'# cp /root/ca.pem /usr/local/share/ca-certificates/wonogiri-root-ca.crt\n# update-ca-certificates'},
+ {g:'Verifikasi',t:'Cek Sertifikat Terpasang',p:'Pastikan sertifikat CA terpasang dan valid.',c:'# ls -la /etc/ssl/certs/ | grep -i wonogiri\n# openssl verify /opt/grading/ca/ca.pem\n> /opt/grading/ca/ca.pem: OK'}
+]});
+I['mail-server']=I.mail;
+M.push({id:'mail-server',t:'Mail Server',d:'Postfix, Dovecot, Roundcube, dan HTTPS',tag:'Linux',s:[
+ {g:'Instalasi',t:'Install Postfix',p:'Pilih tipe Internet Site dan mail name wonogiri.id.',c:'# apt update\n# apt install -y postfix postfix-ldap\nGeneral type of mail configuration: Internet Site\nSystem mail name: wonogiri.id'},
+ {t:'Install Dovecot dan MariaDB',p:'Pasang IMAP, modul LDAP, dan database.',c:'# apt install -y dovecot-core dovecot-imapd dovecot-ldap mariadb-server'},
+ {t:'Install Roundcube',p:'Pasang webmail beserta Apache.',c:'# apt install -y apache2 roundcube roundcube-mysql\nDatabase type: mysql\nPassword of the database\'s administrative user: kosongkan\nWeb server to reconfigure automatically: apache2\nConfigure database for roundcube with dbconfig-common?  Yes\nMySQL application password for roundcube  Skills39\n\n# systemctl status mariadb --no-pager'},
+ {g:'Postfix',t:'User dan Direktori Mailbox Virtual',p:'Buat user vmail dan folder penyimpanan mailbox.',c:'# groupadd -g 5000 vmail\n# useradd -g vmail -u 5000 vmail -d /var/mail/vhosts -s /usr/sbin/nologin\n# mkdir -p /var/mail/vhosts/wonogiri.id\n# chown -R vmail:vmail /var/mail/vhosts\n# chmod -R 770 /var/mail/vhosts'},
+ {t:'Edit main.cf',p:'Atur parameter Postfix lewat postconf.',c:'# postconf -e \'mydestination = $myhostname, localhost\'\n# postconf -e \'smtpd_tls_cert_file = /opt/grading/ca/mail.pem\'\n# postconf -e \'smtpd_tls_key_file = /opt/grading/ca/mail.key\'\n# postconf -e \'virtual_mailbox_domains = wonogiri.id\'\n# postconf -e \'virtual_mailbox_base = /var/mail/vhosts\'\n# postconf -e \'virtual_mailbox_maps = ldap:/etc/postfix/ldap-mailbox.cf\'\n# postconf -e \'virtual_uid_maps = static:5000\'\n# postconf -e \'virtual_gid_maps = static:5000\'\n# postconf -e \'smtpd_sasl_type = dovecot\'\n# postconf -e \'smtpd_sasl_path = private/auth\''},
+ {t:'File Query LDAP untuk Postfix',p:'Postfix mencari mailbox user lewat LDAP.',c:'# nano /etc/postfix/ldap-mailbox.cf\nserver_host = 127.0.0.1\nsearch_base = ou=users,dc=wonogiri,dc=id\nbind_dn = uid=svc-mail,ou=services,dc=wonogiri,dc=id\nbind_pw = Skills39!\nquery_filter = (&(objectClass=inetOrgPerson)(|(mail=%s)(uid=%u)))\nresult_attribute = uid\nresult_format = wonogiri.id/%s/\nversion = 3\n\n# chgrp postfix /etc/postfix/ldap-mailbox.cf\n# chmod 640 /etc/postfix/ldap-mailbox.cf'},
+ {i:1,t:'master.cf',p:'Hapus tanda # di baris berikut. Sebelum -o harus ada spasi.',c:'# nano /etc/postfix/master.cf\nsubmission inet n       -       y       -       -       smtpd\n  -o smtpd_tls_security_level=encrypt\n  -o smtpd_sasl_auth_enable=yes\n  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject'},
+ {g:'Dovecot (IMAP dan Auth LDAP)',i:1,t:'10-mail.conf',p:'Tambahkan baris berikut.',c:'# nano /etc/dovecot/conf.d/10-mail.conf\nmail_driver = maildir\nmail_path = /var/mail/vhosts/wonogiri.id/%{user}\nmail_inbox_path = /var/mail/vhosts/wonogiri.id/%{user}'},
+ {i:1,t:'10-auth.conf',p:'Komentari auth-system, aktifkan auth-ldap.',c:'# nano /etc/dovecot/conf.d/10-auth.conf\n#!include auth-system.conf.ext\n!include auth-ldap.conf.ext'},
+ {t:'auth-ldap.conf.ext',p:'Isi konfigurasi autentikasi dan userdb LDAP.',c:'# nano /etc/dovecot/conf.d/auth-ldap.conf.ext\nldap_uris = ldap://127.0.0.1\nldap_auth_dn = uid=svc-mail,ou=services,dc=wonogiri,dc=id\nldap_auth_dn_password = Skills39!\nldap_base = ou=users,dc=wonogiri,dc=id\npassdb ldap {\n  bind = yes\n  bind_userdn = uid=%{user},ou=users,dc=wonogiri,dc=id\n  filter = (uid=%{user})\n}\nuserdb ldap {\n  filter = (&(objectClass=inetOrgPerson)(uid=%{user}))\n  fields {\n    uid = vmail\n    gid = vmail\n    home = /var/mail/vhosts/wonogiri.id/%{user}\n  }\n}'},
+ {i:1,t:'10-ssl.conf',p:'Ubah menjadi berikut.',c:'# nano /etc/dovecot/conf.d/10-ssl.conf\nssl = required\nssl_server_cert_file = /opt/grading/ca/mail.pem\nssl_server_key_file = /opt/grading/ca/mail.key'},
+ {t:'10-master.conf',p:'Buka socket auth untuk Postfix.',c:'# nano /etc/dovecot/conf.d/10-master.conf\nservice auth {\n  unix_listener /var/spool/postfix/private/auth {\n    mode = 0660\n    user = postfix\n    group = postfix\n  }\n}'},
+ {i:1,t:'Restart Layanan',p:'Jalankan doveconf bila ada error.',c:'# systemctl restart dovecot\n# postfix check\n# systemctl restart postfix\n\n# doveconf -n > /dev/null'},
+ {t:'Pengujian Mail',p:'Cek layanan, port, dan akun boaz.',c:'# systemctl is-active dovecot postfix\n# ls -l /var/spool/postfix/private/auth\n# ss -tlnp | grep -E \':(25|587|993)\'\n# doveadm user boaz\n# doveadm auth test boaz\n# doveadm mailbox status -u boaz messages INBOX'},
+ {g:'Roundcube',t:'Konfigurasi Ulang Roundcube',p:'Jawab pertanyaan dpkg-reconfigure.',c:'# systemctl status mariadb --no-pager\n# dpkg-reconfigure roundcube-core\nIMAP server(s) used with Roundcube  ssl://mail.wonogiri.id:993\nLanguage  en_US\nReinstall database for roundcube  No\nWeb servers  apache2\nwebserver be restarted now?  Yes'},
+ {t:'config.inc.php',p:'Arahkan IMAP dan SMTP ke mail.wonogiri.id.',c:'# nano /etc/roundcube/config.inc.php\n$config[\'imap_host\'] = ["ssl://mail.wonogiri.id:993"];\n$config[\'smtp_host\'] = \'tls://mail.wonogiri.id:587\';\n$config[\'smtp_user\'] = \'%u\';\n$config[\'smtp_pass\'] = \'%p\';'},
+ {t:'Cek Roundcube',p:'Pastikan Apache, database, dan konfigurasi Roundcube aktif.',c:'# systemctl status apache2 --no-pager\n# mysql -e "SHOW DATABASES;" | grep -i roundcube\n# a2query -c roundcube 2>/dev/null || cat /etc/apache2/conf-enabled/roundcube.conf 2>&1'},
+ {g:'TLS Apache (HTTPS)',t:'Aktifkan Modul SSL',p:'Aktifkan modul ssl di Apache.',c:'# a2enmod ssl\n# systemctl restart apache2'},
+ {t:'VirtualHost HTTPS',p:'Buat situs HTTPS untuk Roundcube.',c:'# nano /etc/apache2/sites-available/roundcube-ssl.conf\n<VirtualHost *:443>\n    ServerName mail.wonogiri.id\n    DocumentRoot /var/lib/roundcube\n\n    SSLEngine on\n    SSLCertificateFile /opt/grading/ca/mail.pem\n    SSLCertificateKeyFile /opt/grading/ca/mail.key\n\n    <Directory /var/lib/roundcube>\n        Require all granted\n    </Directory>\n</VirtualHost>'},
+ {t:'Redirect HTTP ke HTTPS',p:'Tambahkan satu baris Redirect di VirtualHost port 80.',c:'# nano /etc/apache2/sites-available/000-default.conf\n<VirtualHost *:80>\n    ...\n    Redirect permanent / https://mail.wonogiri.id/\n</VirtualHost>'},
+ {t:'Aktifkan dan Uji HTTPS',p:'Aktifkan situs, restart, lalu cek port dan sertifikat.',c:'# a2ensite roundcube-ssl\n# apache2ctl configtest\n# systemctl restart apache2\n\n# ss -tlnp | grep -E \':(80|443)\'\n# curl -I http://mail.wonogiri.id/\n# curl -v --cacert /opt/grading/ca/ca.pem https://mail.wonogiri.id/ 2>&1 | grep -E "subject|issuer|SSL certificate verify|HTTP"'},
+ {g:'Lupa Password Akun',t:'Ganti Password User',p:'Ganti password user lewat LDAP (contoh: boaz).',c:'# ldappasswd -x -H ldap://127.0.0.1 -D "cn=admin,dc=wonogiri,dc=id" -W -S "uid=boaz,ou=users,dc=wonogiri,dc=id"'}
+]});
+M.push({id:'vpn',t:'VPN',d:'OpenVPN dengan sertifikat dan login user PAM',tag:'Linux',s:[
+ {g:'Sertifikat Server VPN',t:'Install OpenVPN (FW)',p:'',c:'# apt install -y openvpn\n\n# mkdir -p /etc/openvpn/certs'},
+ {t:'Salin CA ke FW',p:'',c:'# scp root@192.168.26.13:/opt/grading/ca/ca.pem /etc/openvpn/certs/ca.pem'},
+ {t:'Kunci Privat dan CSR (FW)',p:'',c:'# openssl genrsa -out /etc/openvpn/certs/vpn.key\n# openssl req -new -key /etc/openvpn/certs/vpn.key -out /root/vpn.csr\nCommon Name: fw.wonogiri.id'},
+ {t:'Pindahkan CSR ke SRV4 (FW)',p:'',c:'# scp /root/vpn.csr root@192.168.26.13:/root/ca/'},
+ {t:'Cek CSR (SRV4)',p:'',c:'# ls -l /root/ca/vpn.csr\n# openssl req -in /root/ca/vpn.csr -noout -subject -verify'},
+ {t:'Ekstensi vpn.cnf (SRV4)',p:'',c:'# cd /root/ca\n# nano vpn.cnf\nbasicConstraints = CA:FALSE\nsubjectAltName = DNS:fw.wonogiri.id\nkeyUsage = critical,digitalSignature,keyEncipherment\nextendedKeyUsage = serverAuth'},
+ {t:'Tanda Tangan CA (SRV4)',p:'',c:'# openssl x509 -req -in /root/ca/vpn.csr -CA /opt/grading/ca/ca.pem -CAkey /opt/grading/ca/ca.key -CAcreateserial -out /root/ca/vpn.pem -extfile /root/ca/vpn.cnf\n\n# scp /root/ca/vpn.pem root@192.168.26.12:/etc/openvpn/certs/vpn.pem'},
+ {t:'Parameter DH (FW)',p:'',c:'# openssl dhparam -out /etc/openvpn/certs/dh.pem 2048'},
+ {g:'Autentikasi User VPN',t:'Buat User (FW)',p:'',c:'# useradd -m -s /bin/bash boaz\n# passwd boaz\nNew password: Skills39!'},
+ {t:'Cari Plugin PAM (FW)',p:'',c:'# find / -name "openvpn-plugin-auth-pam.so*" 2>/dev/null\n> /usr/lib/x86_64-linux-gnu/openvpn/plugins/openvpn-plugin-auth-pam.so\n> /usr/lib/openvpn/openvpn-plugin-auth-pam.so'},
+ {g:'Konfigurasi Server OpenVPN',t:'server.conf (FW)',p:'',c:'# nano /etc/openvpn/server.conf\ndev tun\nca /etc/openvpn/certs/ca.pem\ncert /etc/openvpn/certs/vpn.pem\nkey /etc/openvpn/certs/vpn.key\ndh /etc/openvpn/certs/dh.pem\nserver 10.0.10.0 255.255.255.0\nplugin /usr/lib/openvpn/openvpn-plugin-auth-pam.so login\nverify-client-cert none\npush "route 192.168.26.8 255.255.255.248"\npush "route 192.168.12.8 255.255.255.248"\npush "dhcp-option DNS 192.168.26.13"\nlog /var/log/openvpn.log'},
+ {t:'Jalankan dan Cek (FW)',p:'',c:'# systemctl enable --now openvpn@server\n\n# systemctl is-active openvpn@server\n# tail -n 20 /var/log/openvpn.log\n# ip a show tun0'},
+ {g:'Konfigurasi Client (Laptop)',t:'Salin CA ke Laptop',p:'Buat folder C:/Sharing, lalu jalankan di PowerShell.',i:1,c:'PS> scp root@192.168.26.13:/opt/grading/ca/ca.pem C:/Sharing/ca.pem'},
+ {t:'Buat File client.ovpn',p:'',c:'client\ndev tun\nproto udp\nremote 200.200.200.254 1194 //IP ROUTER\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nauth-user-pass\nverify-x509-name fw.wonogiri.id name\nremote-cert-tls server\nca ca.pem\nverb 3'},
+ {t:'Import dan Connect',p:'Buka OpenVPN, pilih Upload File &gt; client.ovpn &gt; Import. Klik Connect, lalu masukkan username dan password.'},
+ {t:'Add Certificate',p:'Matikan Require External Certificate, lalu Save Changes. Setelah itu Connect ulang.'},
+ {g:'Sertifikat di dalam client.ovpn',t:'Isi client.ovpn',p:'',c:'# cd /opt/grading/ca\n# nano client.ovpn\nclient\ndev tun\nproto udp\nremote 200.200.200.142 1194\nresolv-retry infinite\nnobind\npersist-key\npersist-tun\nauth-user-pass\nverify-x509-name fw.wonogiri.id name\nremote-cert-tls server\nverb 3'},
+ {t:'Sisipkan CA',p:'',c:'# echo "<ca>" >> client.ovpn\n# cat ca.pem >> client.ovpn\n# echo "</ca>" >> client.ovpn'},
+ {t:'Sisipkan Sertifikat Client',p:'',c:'# echo "<cert>" >> client.ovpn\n# openssl x509 -in vpn-client.pem >> client.ovpn\n# echo "</cert>" >> client.ovpn'},
+ {t:'Sisipkan Kunci Client',p:'',c:'# echo "<key>" >> client.ovpn\n# cat vpn-client.key >> client.ovpn\n# echo "</key>" >> client.ovpn'},
+ {t:'Cek Hasil',p:'',c:'# cat client.ovpn'}
+]});
+M.push({id:'firewall',t:'Firewall',d:'nftables: filter, NAT, dan port forward',tag:'Linux',s:[
+ {t:'nftables.conf',p:'',c:'# nano /etc/nftables.conf\nflush ruleset\ndefine internet = ens18\ndefine int = ens19\ndefine dmz = ens20\ndefine vpn = tun0\ntable inet filter {\n    chain input {\n        type filter hook input priority 0; policy drop;\n        ct state established,related accept\n        iifname "lo" accept\n        tcp dport 22 accept\n        udp dport 1194 accept\n    }\n    chain forward {\n        type filter hook forward priority 0; policy drop;\n        ct state established,related accept\n        tcp dport 22 accept\n\n        iifname $int oifname $internet accept\n        iifname $dmz oifname $internet accept\n\n        iifname $int oifname $dmz accept\n        iifname $dmz oifname $int accept\n\n        iifname $vpn oifname $int accept\n        iifname $vpn oifname $dmz accept\n        iifname $int oifname $vpn accept\n        iifname $dmz oifname $vpn accept\n\n        ip protocol icmp accept\n        iifname $internet oifname $dmz ip daddr 192.168.12.10 tcp dport { 80, 443 } accept\n        iifname $internet oifname $int ip daddr 192.168.26.13 tcp dport 53 accept\n        iifname $internet oifname $int ip daddr 192.168.26.13 udp dport 53 accept\n    }\n    chain output {\n        type filter hook output priority 0; policy accept;\n        ct state established,related accept\n        tcp dport 22 accept\n    }\n}\ntable ip nat {\n    chain prerouting {\n        type nat hook prerouting priority dstnat;\n        iifname $internet fib daddr type local tcp dport { 80, 443 } dnat to 192.168.12.10\n        iifname $internet fib daddr type local tcp dport 53 dnat to 192.168.26.13\n        iifname $internet fib daddr type local udp dport 53 dnat to 192.168.26.13\n    }\n    chain postrouting {\n        type nat hook postrouting priority 100;\n        oifname $internet masquerade\n    }\n}'},
+ {t:'Cek Konfigurasi',p:'',c:'# nft -c -f /etc/nftables.conf'},
+ {t:'Jalankan dan Cek',p:'',c:'# systemctl enable nftables\n# systemctl restart nftables\n# nft list ruleset\n\n# systemctl enable --now nftables'}
+]});
+M.push({id:'web-server',t:'Web Server',d:'Nginx web-01 dan web-02 dengan load balancer HAProxy',tag:'Linux',s:[
+ {g:'WEB-01 (SRV2)',t:'Install Nginx',p:'',c:'# apt install -y nginx'},
+ {t:'Konfigurasi Situs',p:'',c:'# nano /etc/nginx/sites-available/default\nserver {\n    listen 8080 default_server;\n    listen [::]:8080 default_server;\n\n    root /var/www/html;\n    index index.html;\n\n    server_name _;\n\n    location / {\n        try_files $uri $uri/ =404;\n    }\n}'},
+ {t:'Halaman index.html',p:'',c:'# nano /var/www/html/index.html\nHello from web-01'},
+ {t:'Cek dan Jalankan',p:'',c:'# nginx -t\n# systemctl restart nginx\n# systemctl enable nginx'},
+ {t:'Pengujian',p:'',c:'# curl http://localhost:8080/\n> Hello from web-01'},
+ {g:'WEB-02 (SRV3)',t:'Konfigurasi Situs',p:'',c:'# nano /etc/nginx/sites-available/default-hello.conf\nserver {\n    listen 8080 default_server;\n    listen [::]:8080 default_server;\n\n    root /var/www/html;\n    index index.html;\n\n    server_name _;\n\n    location / {\n        try_files $uri $uri/ =404;\n    }\n}'},
+ {t:'Halaman index.html',p:'',c:'# nano /var/www/html/index.html\nHello from web-02'},
+ {t:'Aktifkan Situs',p:'',c:'# ln -s /etc/nginx/sites-available/default-hello.conf /etc/nginx/sites-enabled/default-hello.conf\n# nginx -t\n# systemctl reload nginx'},
+ {t:'Pengujian',p:'',c:'# curl http://localhost:8080/\n> Hello from web-02'},
+ {g:'Kirim Sertifikat (SRV4)',t:'Kirim ke SRV1',p:'',c:'# scp /opt/grading/ca/web.pem /opt/grading/ca/web.key /opt/grading/ca/ca.pem root@192.168.12.10:/root/'},
+ {g:'Load Balancer HAProxy (SRV1)',t:'Siapkan Sertifikat',p:'',c:'# mkdir -p /opt/grading/ca /etc/haproxy/certs\n# cp /root/web.pem /opt/grading/ca/web.pem\n# cp /root/ca.pem /opt/grading/ca/ca.pem\n# cat /root/web.pem /root/web.key > /etc/haproxy/certs/web-combined.pem\n# chmod 600 /etc/haproxy/certs/web-combined.pem'},
+ {t:'Install HAProxy',p:'',c:'# apt install -y haproxy\n# cp /etc/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg.bak'},
+ {t:'haproxy.cfg',p:'',c:'# nano /etc/haproxy/haproxy.cfg\nfrontend http_front\n    bind *:80\n    redirect scheme https code 301 if !{ ssl_fc }\n\nfrontend https_front\n    bind *:443 ssl crt /etc/haproxy/certs/web-combined.pem\n    http-response set-header via-proxy web-lb.nusantara.id\n    default_backend web_servers\n\nbackend web_servers\n    balance roundrobin\n    option httpchk GET /\n    http-check expect status 200\n    server web01 192.168.12.11:8080 check\n    server web02 192.168.12.12:8080 check'},
+ {t:'Cek dan Jalankan',p:'',c:'# haproxy -c -f /etc/haproxy/haproxy.cfg\n# systemctl restart haproxy\n# systemctl enable haproxy\n# systemctl status haproxy --no-pager'},
+ {t:'Pengujian Load Balancer',p:'Hasil curl pertama muncul bergantian antara web-01 dan web-02.',i:1,c:'# curl -k https://localhost/\n> Hello from web-01\n> Hello from web-02\n> Hello from web-01\n> Hello from web-02\n\n# curl -I http://localhost/\n> HTTP/1.1 301 Moved Permanently\n\n# curl -kv https://localhost/ 2>&1 | grep -i "via-proxy"\n> < via-proxy: web-lb.nusantara.id\n\n# curl -v --cacert /opt/grading/ca/ca.pem --resolve www.nusantara.id:443:127.0.0.1 https://www.nusantara.id/ 2>&1 | grep -E "subject|issuer|SSL certificate verify"\n> *  SSL certificate verify ok.'},
+ {t:'Pengujian di Client',p:'Pengujian di client memakai IP karena belum diset di firewall: https://192.168.12.10/'}
+]});
+var app=document.getElementById('app');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function raw(c){return c.split('\n').filter(function(l){return l.indexOf('> ')!==0}).map(function(l){return l.indexOf('# ')===0?l.slice(2):l.indexOf('PS> ')===0?l.slice(4):l}).join('\n')}
+function attr(c){return esc(raw(c)).replace(/"/g,'&quot;')}
+function hl(c){var t=c.match(/"[^"]*"|'[^']*'|\s+|\S+/g)||[],first=0,w=0,svc=false,ns=false;
+  return t.map(function(x){
+    if(!x||/^\s+$/.test(x))return x;
+    var e=esc(x),k,q=x.charAt(0);
+    if(!first){first=1;svc=x==='service';ns=x.indexOf('ldap')===0;k='cmd'}
+    else if(/^(>>|>|\|\||\||&&|;)$/.test(x))k='op';
+    else if(q==='"'||q==='\'')k='str';
+    else if(q==='-')k='flag';
+    else if(x.indexOf('/')>-1)k='path';
+    else if(x.indexOf('.')>-1)k='';
+    else{w++;k=(!ns&&w===(svc?2:1))?'sub':''}
+    return k?'<span class="t-'+k+'">'+e+'</span>':e}).join('')}
+var KW={},ACT={};
+'hook priority policy type ct state tcp udp dport sport iifname oifname ip inet daddr saddr protocol icmp fib local to table chain filter nat input forward output prerouting postrouting dstnat srcnat'.split(' ').forEach(function(w){KW[w]=1});
+'accept drop reject masquerade dnat snat return'.split(' ').forEach(function(w){ACT[w]=1});
+function tk(s){var t=s.match(/"[^"]*"|\/\/.*$|\$\w+|\s+|[^\s"$]+/g)||[],f=0;
+  return t.map(function(x){
+    var e=esc(x),k='',b=x.replace(/[;,{}]+$/,'');
+    if(/^\s+$/.test(x))return e;
+    if(x.charAt(0)==='"')k='str';
+    else if(x.indexOf('//')===0)k='op';
+    else if(x.charAt(0)==='$')k='var';
+    else if(/^\d[\d.:\/,;-]*$/.test(x))k='path';
+    else if(ACT[b])k='cmd';
+    else if(!f&&!/^[{};]/.test(x))k='sub';
+    else if(KW[b]||/^(established|related|new|invalid)(,|;|$)/.test(b))k='flag';
+    f=1;
+    return k?'<span class="t-'+k+'">'+e+'</span>':e}).join('')}
+function hv(l){
+  if(!l.trim())return '&nbsp;';
+  var m,P=function(a,v){return esc(a)+'<mark class="v">'+esc(v)+'</mark>'},Q=function(a,v){return tk(a)+'<mark class="v">'+esc(v)+'</mark>'};
+  if((m=l.match(/^(\s*)([^:=]+?)(:\s+)(\S.*)$/))&&/\S\s+\S/.test(m[2]))return P(m[1]+m[2]+m[3],m[4]);
+  if((m=l.match(/^(\s*[A-Za-z][A-Za-z0-9 ?()'.,\-]*?\S)(\s{2,})(\S.*)$/))&&!/\sIN\s/.test(l)&&!/\s{2,}/.test(m[3]))return P(m[1]+m[2],m[3]);
+  if(m=l.match(/^(\s*define\s+\w+\s*=\s*)(.+)$/))return Q(m[1],m[2]);
+  if(m=l.match(/^(\s*[\w$\[\]'.\-]+\s*=\s*)(.+)$/))return Q(m[1],m[2]);
+  if(m=l.match(/^(\s*(?:[A-Z][A-Za-z0-9]*|nameserver|search)\s+)(\S+)\s*$/))return Q(m[1],m[2]);
+  return tk(l)}
+function fmt(c){var out='',buf=[],last='';
+  function flush(){if(buf.length){out+='<div class="file">'+buf.map(function(b){return '<div class="fl">'+(hv(b))+'</div>'}).join('')+'</div>';buf=[];last=''}}
+  var A=c.split('\n');A.forEach(function(l,i){
+    if(l.indexOf('# ')===0){flush();var cmd=l.slice(2),m=cmd.match(/^nano (\S+)/);last=m?m[1]:'';out+='<div class="ln"><span class="ps">#</span>'+hl(cmd)+'</div>'}
+    else if(l.indexOf('PS> ')===0){flush();out+='<div class="ln"><span class="ps">PS&gt;</span>'+hl(l.slice(4))+'</div>'}
+    else if(l.indexOf('> ')===0){flush();out+='<div class="ln out">'+esc(l.slice(2))+'</div>'}
+    else if(l.trim()===''){var j=i+1;while(j<A.length&&A[j].trim()==='')j++;if(buf.length&&j<A.length&&A[j].indexOf('# ')!==0&&A[j].indexOf('> ')!==0&&A[j].indexOf('PS> ')!==0)buf.push('');else flush()}
+    else{buf.push(l)}
+  });
+  flush();return out}
+
+function term(L){return '<div class="term">'+L.map(function(l){return l.charAt(0)==='#'?'<div><span class="ps">#</span>'+esc(l.slice(2))+'</div>':'<div class="fl">'+esc(l)+'</div>'}).join('')+'</div>'}
+function home(){
+  if(document.documentElement.getAttribute('data-style')==='console')return homeC();
+  if(document.documentElement.getAttribute('data-style')==='pastel')return homeOld();
+  var f=M[0],n=M.reduce(function(a,m){return a+m.s.length},0);
+  var h='<section class="hero"><h1>Modul Konfigurasi LKS ITNSA</h1><div><p>Kumpulan langkah konfigurasi jaringan dan server, lengkap dengan perintah siap salin dan daftar cek untuk persiapan LKS.</p><button class="pri" type="button" data-go="'+f.id+'">Mulai konfigurasi</button></div></section>';
+  h+='<section class="feat">'+term(['# apt install openssh-server','PermitRootLogin yes','# service ssh restart','# sysctl --system','# nft list ruleset'])+'<div class="stat2"><div><span>Modul tersedia</span><strong>'+M.length+'</strong></div><div><span>Langkah konfigurasi</span><strong>'+n+'</strong></div></div></section>';
+  h+='<section class="pick"><h2>Pilih modul konfigurasi</h2><p class="sub">Buka modul untuk melihat langkah, perintah, dan isi file.</p><div class="grid">';
+  M.forEach(function(m){h+='<button class="card" type="button" data-go="'+m.id+'"><span class="bg">'+I[m.id]+'</span><h3>'+m.t+'</h3></button>'});
+  h+='</div></section><div class="bar"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".75"><path d="M4 56L24 38M2 40l22-8M12 26l15-6M26 14l8 15M40 6l-4 23"/></g></svg><span>Kerjakan modul secara berurutan agar konfigurasi antar perangkat saling tersambung.</span></div>';
+  h+='<section class="flow">'+term(['# nano /etc/nftables.conf','table ip nat {','  chain postrouting {','    oifname "ens18" masquerade','  }','}','# nft -c -f /etc/nftables.conf'])+'<div class="acc"><h2>Selesaikan '+f.t+' dalam '+f.s.length+' langkah</h2>'+f.s.map(function(s,i){return '<details'+(i===0?' open':'')+'><summary>'+s.t+'</summary><p>'+s.p+'</p></details>'}).join('')+'<button class="pri" type="button" data-go="'+f.id+'">Buka modul</button></div></section>';
+  app.innerHTML=h;
+}
+function homeOld(){
+  var h='<div class="home"><div class="grid">';
+  M.forEach(function(m){h+='<button class="card" type="button" data-go="'+m.id+'"><span class="bg">'+I[m.id]+'</span><h3>'+m.t+'</h3></button>'});
+  app.innerHTML=h+'</div></div>';
+}
+
+var cur=0,pend=0;
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+var SI={'ssh':'vpn','ip-forward':'mt','nat-fw':'fw','hosts':'dns','hostname':'web'};
+function homeC(){
+  var h='<div class="doc"><div class="dtitle"><span>Modul Konfigurasi LKS ITNSA</span></div><section class="dbox"><h2>Daftar Materi</h2>';
+  M.forEach(function(m){h+='<button class="ditem dlink" type="button" data-go="'+m.id+'"><span class="dtx"><span class="dt">'+m.t+'</span><span class="dd">'+m.d+'</span></span><span class="dgo">Buka</span></button>'});
+  app.innerHTML=h+'</section></div>';
+}
+function homeC1(){
+  var h='<section class="c-hero"><div class="c-prompt"><span>lks@itnsa</span>:~$ ls konfigurasi/</div><h1>Modul Konfigurasi LKS ITNSA</h1><p>Pilih satu konfigurasi, salin perintahnya, lalu kerjakan di perangkat.</p></section><section class="c-list">';
+  M.forEach(function(m){h+='<button class="c-win" type="button" data-go="'+m.id+'"><div class="c-bar"><i></i><i></i><i></i><span>'+slug(m.t)+'</span></div><div class="c-body"><span class="bg">'+I[m.id]+'</span><h3>'+m.t+'</h3><p>'+m.d+'</p><span class="c-run">$ buka</span></div></button>'});
+  app.innerHTML=h+'</section>';
+}
+function modC(id){
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  var h='<div class="doc"><div class="dtitle"><span>'+m.t+'</span><button type="button" data-go="">&lt; Beranda</button></div>',open=false;
+  m.s.forEach(function(s){
+    if(s.g||!open){if(open)h+='</section>';h+='<section class="dbox"><h2>'+(s.g||'Langkah Konfigurasi')+'</h2>';open=true}
+    h+='<div class="ditem"><h3>'+s.t+'</h3>'+(s.i||!s.c?'<p class="dp">'+s.p+'</p>':'')+(s.n?'<div class="note">'+s.n+'</div>':'')+(s.c?'<div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div>':'')+'</div>';
+  });
+  app.innerHTML=h+'</section></div>';
+}
+function modC1(id){
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  var h='<div class="ide one"><div class="tabs"><span>'+m.t+'</span><button class="tb2" type="button" data-go="">&lt; beranda</button></div><div class="edin">';
+  m.s.forEach(function(s,k){if(s.g)h+='<h2 class="mh2">'+s.g+'</h2>';h+='<section class="sec"><h1>'+s.t+'</h1>'+(s.n?'<div class="note">'+s.n+'</div>':'')+'<div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div></section>'});
+  h+='</div></div>';
+  app.innerHTML=h;
+  
+}
+function modC0(id){
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  if(cur>=m.s.length)cur=0;
+  var s=m.s[cur];
+  var h='<div class="ide"><aside class="tree"><div class="tt">EXPLORER</div><div class="tf">'+slug(m.t)+'/</div>';
+  m.s.forEach(function(x,k){h+='<button type="button" data-step="'+k+'"'+(k===cur?' class="on"':'')+'>'+slug(x.t)+'.conf</button>'});
+  h+='<button class="tb2" type="button" data-go="">&lt; beranda</button></aside><section class="ed"><div class="tabs"><span>'+slug(s.t)+'.conf</span></div><div class="edin"><h1>'+s.t+'</h1><div class="cm">// '+s.p+'</div>'+(s.n?'<div class="note">'+s.n+'</div>':'')+'<div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div></div><div class="st"><span>'+m.t+'</span><span>'+slug(s.t)+'.conf</span></div></section></div>';
+  app.innerHTML=h;
+}
+function mod(id){
+  if(document.documentElement.getAttribute('data-style')==='console')return modC(id);
+  if(document.documentElement.getAttribute('data-style')==='pastel')return modOld(id);
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  if(cur>=m.s.length)cur=0;
+  var s=m.s[cur];
+  var h='<div class="crumb"><a data-go="">Beranda</a> / '+m.t+'</div><div class="dv"><aside class="rail"><h2>'+m.t+'</h2><p>'+m.d+'</p><nav>';
+  m.s.forEach(function(x,k){h+='<button type="button" data-step="'+k+'"'+(k===cur?' class="on"':'')+'>'+x.t+'</button>'});
+  h+='</nav><button class="back" type="button" data-go="">Kembali ke beranda</button></aside><article class="pane"><h1>'+s.t+'</h1><p class="lede">'+s.p+'</p>'+(s.n?'<div class="note">'+s.n+'</div>':'')+'<div class="legend"><span><b>#</b> perintah</span><span class="lf">isi file</span></div><div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div></article></div>';
+  app.innerHTML=h;
+}
+function modTL(id){
+  if(document.documentElement.getAttribute('data-style')==='pastel')return modOld(id);
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  var nx=M[M.indexOf(m)+1];
+  var h='<div class="crumb"><a data-go="">Beranda</a> / '+m.t+'</div>';
+  h+='<section class="mhero"><h1>'+m.t+'</h1><div><p>'+m.d+'</p><div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt">0 dari '+m.s.length+' langkah selesai</span></div></div></section><ol class="tl">';
+  m.s.forEach(function(s,k){h+='<li class="ti"><div class="num">'+(k+1)+'</div><div class="tb"><h3>'+s.t+'</h3><p>'+s.p+'</p>'+(s.n?'<div class="note">'+s.n+'</div>':'')+'<div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div><label class="chk"><input type="checkbox"> Tandai selesai</label></div></li>'});
+  h+='</ol><div class="bar cta"><span>'+(nx?'Selanjutnya: '+nx.t:'Semua langkah modul ini sudah ditampilkan.')+'</span><button class="pri wht" type="button" data-go="'+(nx?nx.id:'')+'">'+(nx?'Buka modul':'Kembali ke beranda')+'</button></div>';
+  app.innerHTML=h;
+}
+function modOld(id){
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m){return home()}
+  var h='<div class="crumb"><a data-go="">Beranda</a> / '+m.t+'</div>';
+  h+='<div class="mh"><div class="ic">'+I[m.id]+'</div><div><h1>'+m.t+'</h1><p>'+m.d+'</p></div></div><div class="mod"><nav class="nav"><h4>Modul</h4>';
+  M.forEach(function(x){h+='<button type="button" data-go="'+x.id+'"'+(x.id===id?' class="on"':'')+'>'+x.t+'</button>'});
+  h+='</nav><div>';
+  m.s.forEach(function(s,i){
+    h+='<section class="step"><h3>Langkah '+(i+1)+': '+s.t+'</h3><p>'+s.p+'</p>'+(s.n?'<div class="note">'+s.n+'</div>':'')+'<div class="code" data-raw="'+attr(s.c)+'"><button class="cp" type="button">Salin</button>'+fmt(s.c)+'</div><label class="chk"><input type="checkbox"> Sudah dikerjakan</label></section>';
+  });
+  app.innerHTML=h+'</div></div>';
+}
+
+function route(){cur=pend;pend=0;var id=location.hash.replace('#','');id?mod(id):home();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){var id=g.getAttribute('data-go');pend=+(g.getAttribute('data-st')||0);if(id){location.hash=id}else{history.pushState(null,'',location.pathname+location.search);route()}return}
+  var b=e.target.closest('.cp');
+  if(b){
+    var txt=b.parentNode.getAttribute('data-raw');
+    var done=function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin'},1400)};
+    try{navigator.clipboard.writeText(txt).then(done,function(){fb()})}catch(x){fb()}
+    function fb(){try{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}catch(y){}}
+  }
+});
+document.addEventListener('change',function(e){var c=e.target;if(!c.matches||!c.matches('.ti input')){return}c.closest('.ti').classList.toggle('done',c.checked);var all=document.querySelectorAll('.ti input'),d=document.querySelectorAll('.ti input:checked').length,f=document.getElementById('pfill'),t=document.getElementById('ptxt');if(f)f.style.width=(d/all.length*100)+'%';if(t)t.textContent=d+' dari '+all.length+' langkah selesai'});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b)return;cur=+b.getAttribute('data-step');mod(location.hash.replace('#',''))});
+document.getElementById('gaya').addEventListener('click',function(){var r=document.documentElement;var o=['console','edtech','pastel'];r.setAttribute('data-style',o[(o.indexOf(r.getAttribute('data-style'))+1)%3]);route()});
+document.getElementById('theme').addEventListener('click',function(){
+  var r=document.documentElement,dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':(r.getAttribute('data-style')==='console'||matchMedia('(prefers-color-scheme: dark)').matches);
+  r.setAttribute('data-theme',dark?'light':'dark');
+});
+route();
+</script>
+</body>
+</html>
