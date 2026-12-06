@@ -393,6 +393,13 @@ M.push({id:'web-server',t:'Web Server',d:'Nginx web-01 dan web-02 dengan load ba
  {t:'Cek dan Jalankan',p:'',c:'# haproxy -c -f /etc/haproxy/haproxy.cfg\n# systemctl restart haproxy\n# systemctl enable haproxy\n# systemctl status haproxy --no-pager'},
  {t:'Pengujian Load Balancer',p:'Hasil curl pertama muncul bergantian antara web-01 dan web-02.',i:1,c:'# curl -k https://localhost/\n> Hello from web-01\n> Hello from web-02\n> Hello from web-01\n> Hello from web-02\n\n# curl -I http://localhost/\n> HTTP/1.1 301 Moved Permanently\n\n# curl -kv https://localhost/ 2>&1 | grep -i "via-proxy"\n> < via-proxy: web-lb.nusantara.id\n\n# curl -v --cacert /opt/grading/ca/ca.pem --resolve www.nusantara.id:443:127.0.0.1 https://www.nusantara.id/ 2>&1 | grep -E "subject|issuer|SSL certificate verify"\n> *  SSL certificate verify ok.'}
 ]});
+M.filter(function(x){return x.id==='mail-server'})[0].s.push(
+ {g:'User Lokal (Non-LDAP)',t:'10-auth.conf',p:'Aktifkan autentikasi LDAP dan sistem sekaligus.',c:'# nano /etc/dovecot/conf.d/10-auth.conf\n!include auth-ldap.conf.ext\n!include auth-system.conf.ext'},
+ {t:'auth-system.conf.ext',p:'',c:'# nano /etc/dovecot/conf.d/auth-system.conf.ext\nuserdb passwd {\n  fields {\n    uid = vmail\n    gid = vmail\n    home = /var/mail/vhosts/wonogiri.id/%{user}\n  }\n}'},
+ {t:'Postfix',p:'',c:'# touch /etc/postfix/vmailbox\n# postmap /etc/postfix/vmailbox\n# postconf -e \'virtual_mailbox_maps = ldap:/etc/postfix/ldap-mailbox.cf, hash:/etc/postfix/vmailbox\'\n# systemctl restart dovecot postfix'},
+ {t:'Tambah User',p:'',c:'# adduser --shell /usr/sbin/nologin itnsa\n# echo "itnsa@wonogiri.id wonogiri.id/itnsa/" >> /etc/postfix/vmailbox\n# postmap /etc/postfix/vmailbox'},
+ {t:'Pengujian',p:'',c:'# postmap -q itnsa@wonogiri.id hash:/etc/postfix/vmailbox\n# doveadm user itnsa'}
+);
 (function(){var o=['bagian-1','dns-server','firewall','certificate-authority','vpn','web-server','ldap','mail-server'];M.sort(function(a,b){return o.indexOf(a.id)-o.indexOf(b.id)})})();
 var app=document.getElementById('app');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
