@@ -400,6 +400,19 @@ M.filter(function(x){return x.id==='mail-server'})[0].s.push(
  {t:'Tambah User',p:'',c:'# adduser --shell /usr/sbin/nologin itnsa\n# echo "itnsa@wonogiri.id wonogiri.id/itnsa/" >> /etc/postfix/vmailbox\n# postmap /etc/postfix/vmailbox'},
  {t:'Pengujian',p:'',c:'# postmap -q itnsa@wonogiri.id hash:/etc/postfix/vmailbox\n# doveadm user itnsa'}
 );
+M.filter(function(x){return x.id==='vpn'})[0].s.push(
+ {g:'User VPN dari LDAP (SRV4)',t:'01-structure.ldif',p:'',c:'# nano /root/01-structure.ldif\ndn: cn=vpn,ou=groups,dc=wonogiri,dc=id\nobjectClass: posixGroup\ncn: vpn\ngidNumber: 5001'},
+ {t:'02-users.ldif',p:'',c:'# nano /root/02-users.ldif\ndn: uid=vpn1,ou=users,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: posixAccount\nuid: vpn1\ncn: vpn1\nsn: vpn1\nmail: vpn1@wonogiri.id\nuidNumber: 10006\ngidNumber: 5001\nhomeDirectory: /home/vpn1\nuserPassword: Skills39!\n\ndn: uid=vpn2,ou=users,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: posixAccount\nuid: vpn2\ncn: vpn2\nsn: vpn2\nmail: vpn2@wonogiri.id\nuidNumber: 10007\ngidNumber: 5001\nhomeDirectory: /home/vpn2\nuserPassword: Skills39!'},
+ {t:'03-group-members.ldif',p:'',c:'# nano /root/03-group-members.ldif\ndn: cn=vpn,ou=groups,dc=wonogiri,dc=id\nchangetype: modify\nadd: memberUid\nmemberUid: vpn1\nmemberUid: vpn2'},
+ {t:'04-svc-mail.ldif',p:'',c:'# nano /root/04-svc-mail.ldif\ndn: uid=svc-vpn,ou=services,dc=wonogiri,dc=id\nobjectClass: inetOrgPerson\nobjectClass: simpleSecurityObject\nuid: svc-vpn\ncn: VPN Server\nsn: Services\nuserPassword: Skills39!'},
+ {t:'Jalankan ldapadd dan ldapmodify',p:'Kalau database sudah berisi data lama, tambahkan -c di keempat perintah.',i:1,c:'# ldapadd -c -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/01-structure.ldif\n# ldapadd -c -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/02-users.ldif\n# ldapmodify -c -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/03-group-members.ldif\n# ldapadd -c -x -H ldapi:/// -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' -f /root/04-svc-mail.ldif'},
+ {t:'Menampilkan User',p:'',c:'# ldapsearch -x -H ldapi:/// -b "dc=wonogiri,dc=id" -D "cn=admin,dc=wonogiri,dc=id" -w \'Skills39\' "(objectClass=*)" dn'},
+ {g:'User VPN dari LDAP (FW)',t:'Install Modul LDAP',p:'Kalau muncul dialog debconf, isi:',i:1,c:'# apt install -y libpam-ldapd nslcd ldap-utils pamtester\nLDAP server URI: ldap://192.168.26.13\nSearch base: dc=wonogiri,dc=id'},
+ {t:'Konfigurasi nslcd',p:'',c:'# nano /etc/nslcd.conf\nuri ldap://192.168.26.13\nbase dc=wonogiri,dc=id\nbinddn uid=svc-vpn,ou=services,dc=wonogiri,dc=id\nbindpw Skills39!\n\nbase passwd ou=users,dc=wonogiri,dc=id\nfilter passwd (&(objectClass=posixAccount)(gidNumber=5001))\npam_authz_search (&(objectClass=posixAccount)(uid=$username)(gidNumber=5001))\n\n# systemctl restart nslcd\n# systemctl enable nslcd'},
+ {t:'Service PAM untuk OpenVPN',p:'',c:'# nano /etc/pam.d/openvpn\nauth required pam_ldap.so\naccount required pam_ldap.so'},
+ {t:'Ubah server.conf',p:'Edit atau tambahkan.',i:1,c:'# nano /etc/openvpn/server.conf\nplugin /usr/lib/openvpn/openvpn-plugin-auth-pam.so openvpn\nusername-as-common-name'},
+ {t:'Uji dan Restart',p:'',c:'# pamtester openvpn vpn1 authenticate acct_mgmt\n\n# systemctl restart nslcd\n# systemctl restart openvpn@server\n# systemctl status openvpn@server --no-pager'}
+);
 (function(){var o=['bagian-1','dns-server','firewall','certificate-authority','vpn','web-server','ldap','mail-server'];M.sort(function(a,b){return o.indexOf(a.id)-o.indexOf(b.id)})})();
 var app=document.getElementById('app');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
